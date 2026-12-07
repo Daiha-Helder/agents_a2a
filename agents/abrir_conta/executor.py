@@ -5,7 +5,7 @@ from a2a.server.events.event_queue import EventQueue
 from a2a.utils import new_agent_text_message
 from agent.abrir_conta import run_agent
 
-logger = logging.getLogger("a2a")
+logger = logging.getLogger("a2a.abrir_conta.executor")
 
 class AbrirContaExecutor(AgentExecutor):
 
