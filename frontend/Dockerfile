@@ -1,24 +1,17 @@
-FROM python:3.13-slim
-
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    libffi-dev \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+FROM node:20-alpine
 
 WORKDIR /app
 
-COPY requirements.txt .
+# Variáveis para garantir hot reaload
+ENV CHOKIDAR_USEPOLLING=true
+ENV WATCHPACK_POLLING=true
 
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+COPY package*.json ./
+
+RUN npm install
 
 COPY . .
 
-EXPOSE 9090
+EXPOSE 3000
 
-CMD ["streamlit", "run", "app.py", \
-    "--server.address=0.0.0.0", \
-    "--server.port=9090", \
-    "--server.runOnSave=true", \
-    "--server.fileWatcherType=poll"]
+CMD ["npm", "start"]
