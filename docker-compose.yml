@@ -8,14 +8,6 @@ services:
     volumes:
       - ./supervisor:/app
 
-  frontend:
-    build: ./frontend
-    container_name: mdbank_frontend
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./frontend:/app
-
   abrir_conta_agent:
     container_name: abrir_conta_agent
     build:
@@ -42,3 +34,33 @@ services:
       - ./recursos:/app
     ports:
       - "8084:8000"
+
+
+  bfa:
+    container_name: bfa
+    build:
+      context: ./bfa
+    volumes:
+      - ./bfa:/app
+    ports:
+      - "8083:8000"
+    depends_on:
+      - recursos
+      - supervisor
+      - abrir_conta_agent
+      - cartao_credito_agent
+
+  frontend-ag-ui:
+    build: ./frontend
+    container_name: frontend-ag-ui
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend2:/app
+      - /app/node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_INTERVAL=1000
+      - FAST_REFRESH=true
+    command: npm start
